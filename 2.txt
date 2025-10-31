@@ -1,0 +1,46 @@
+package Teste;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Teste{
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Lista com as perguntas
+        ArrayList<String> perguntas = new ArrayList<>();
+        perguntas.add("Telefonou para a vítima?");
+        perguntas.add("Esteve no local do crime?");
+        perguntas.add("Mora perto da vítima?");
+        perguntas.add("Devia para a vítima?");
+        perguntas.add("Já trabalhou com a vítima?");
+
+        int respostasPositivas = 0;
+
+        System.out.println("Responda com S (sim) ou N (não):");
+
+        // Faz as perguntas e conta as respostas "sim"
+        for (String pergunta : perguntas) {
+            System.out.print(pergunta + " ");
+            String resposta = input.next().trim().toUpperCase();
+
+            if (resposta.equals("S") || resposta.equals("SIM")) {
+                respostasPositivas++;
+            }
+        }
+
+        // Classificação conforme o número de respostas "sim"
+        String classificacao;
+        if (respostasPositivas == 2) {
+            classificacao = "Suspeita";
+        } else if (respostasPositivas >= 3 && respostasPositivas <= 4) {
+            classificacao = "Cúmplice";
+        } else if (respostasPositivas == 5) {
+            classificacao = "Assassino";
+        } else {
+            classificacao = "Inocente";
+        }
+
+        System.out.println("\nClassificação: " + classificacao);
+        input.close();
+    }
+}
